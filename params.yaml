@@ -1,0 +1,69 @@
+# NeuroAid Centralized Hyperparameters
+
+vision:
+  backbone: "facebook/dinov2-large"
+  video_backbone: "MCG-NJU/videomae-base-short"
+  pretrain_dataset: "affectnet" # AffectNet -> RAF-DB -> Task Specific
+  input_size: 224
+  num_aus: 17
+  sequence_length: 150 # 10s at 15fps
+  bilstm_hidden: 256
+  output_dim: 512
+  triplet_margin: 0.3
+  lr: 0.0001
+  weight_decay: 0.01
+  batch_size: 32
+  epochs: 50
+
+audio:
+  wav2vec_model: "microsoft/wavlm-large"
+  spectral_backbone: "cnn"
+  sample_rate: 16000
+  max_duration_sec: 30
+  n_mels: 128
+  hop_length: 512
+  cnn_output_dim: 256
+  output_dim: 768 # Wav2Vec 2.0 hidden size
+  freeze_layers: 16 # Conservative freeze for large speech backbones
+  finetune_layers: 8 # Top layers fine-tuned on clinical data
+  lr: 0.00005
+  weight_decay: 0.01
+  batch_size: 4 # Reduced for Wav2Vec memory constraints on shared GPU
+  epochs: 30
+  salr_epsilon: 0.01
+  salr_gamma: 1.0
+
+behavioral:
+  feature_dim: 20
+  mlp_layers: [20, 64, 128]
+  dropout: 0.3
+  lr: 0.001
+  weight_decay: 0.01
+  output_dim: 128
+
+fusion:
+  d_model: 128
+  n_heads: 4
+  n_layers: 2
+  feedforward_dim: 256
+  dropout: 0.2
+  modality_dropout: 0.15
+  lr: 0.0003
+  weight_decay: 0.01
+  batch_size: 16
+  epochs: 30
+  grad_clip: 1.0
+  use_fp16: true
+
+classifier:
+  hidden_dims: [256, 128]
+  dropout: [0.3, 0.2]
+  num_disorders: 3
+  mc_dropout_samples: 20
+  uncertainty_threshold: 0.15
+
+training:
+  seed: 42
+  num_workers: 4
+  participant_split: true # Strict participant-level splits
+  precision: "fp16" # Optimized for A100 Tensor Cores

@@ -1,0 +1,10 @@
+{
+  "data_root": ".",
+  "datasets": {
+    "ppmi": {
+      "path": "PPMI_ZIP",
+      "valid": true,
+      "info": "1 xlsx files"
+    }
+  }
+}

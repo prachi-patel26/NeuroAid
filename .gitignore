@@ -1,0 +1,64 @@
+# NeuroAid .gitignore
+
+# ============== Python ==============
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ============== Virtual Environments ==============
+venv/
+.venv/
+.venv311/
+env/
+
+# ============== Data (tracked by DVC, not Git) ==============
+data/raw/
+data/processed/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ============== Model Weights ==============
+
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+
+
+# ============== Jupyter ==============
+.ipynb_checkpoints/
+
+# ============== IDE ==============
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+*~
+
+# ============== OS ==============
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============== Docker ==============
+docker-compose.override.yml
+
+# ============== Environment ==============
+.env
+.env.local
+.env.production
+
+
+*.tar.gz
+*.tgz
+PPMI_ZIP/
+wandb/
+mlruns/

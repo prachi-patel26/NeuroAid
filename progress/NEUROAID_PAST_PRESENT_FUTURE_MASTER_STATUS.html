@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuroAid: Past, Present, and Future</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111827;
+      --panel-2: #172033;
+      --text: #e5e7eb;
+      --muted: #a5b4fc;
+      --border: #2b364d;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --code: #0f172a;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 25%),
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.10), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    .shell {
+      width: min(980px, calc(100vw - 32px));
+      margin: 32px auto 56px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .print-button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: linear-gradient(135deg, var(--accent), #16a34a);
+      color: #04110a;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .print-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .document {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.97), rgba(12, 18, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 44px 56px;
+      box-shadow: var(--shadow);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.25;
+      margin-top: 1.6em;
+      margin-bottom: 0.6em;
+      color: #f8fafc;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-top: 0;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.28);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid rgba(43, 54, 77, 0.9);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+      color: #c7d2fe;
+    }
+
+    p, li {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    em {
+      color: #dbeafe;
+    }
+
+    a {
+      color: var(--accent-2);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    ul, ol {
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 0.28rem;
+    }
+
+    blockquote {
+      margin: 1.2rem 0;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: rgba(34, 197, 94, 0.08);
+      border-radius: 0 12px 12px 0;
+    }
+
+    code {
+      font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+      background: var(--code);
+      border: 1px solid #1f2937;
+      border-radius: 6px;
+      padding: 0.15rem 0.4rem;
+      color: #c4b5fd;
+      font-size: 0.94em;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: var(--code);
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    pre code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #e2e8f0;
+      display: block;
+      white-space: pre;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.08);
+      color: #e0f2fe;
+    }
+
+    td {
+      background: rgba(17, 24, 39, 0.55);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+      }
+
+      .shell {
+        width: 100%;
+        margin: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .document {
+        box-shadow: none;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        background: #ffffff;
+      }
+
+      h1, h2, h3, h4, h5, h6,
+      p, li, strong, em, blockquote, td, th {
+        color: #111827 !important;
+      }
+
+      code, pre {
+        color: #111827;
+        background: #f8fafc;
+        border-color: #cbd5e1;
+      }
+
+      a {
+        color: #1d4ed8;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <button class="print-button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <article class="document">
+      <h1 id="neuroaid-past-present-and-future">NeuroAid: Past, Present, and Future</h1>
+<p><strong>Created:</strong> 2026-03-27<br>
+<strong>Status:</strong> Active master reference<br>
+<strong>Purpose:</strong> Single source of truth for what NeuroAid was, what it is now, what has been fixed, what remains weak, and what the project will become next.</p>
+<hr>
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+<p>NeuroAid is a <strong>research-stage multimodal AI screening platform</strong> for neurological and mental-health related risk estimation from accessible, non-invasive signals.</p>
+<p>Its current v1 scope is:</p>
+<ol>
+<li><strong>Parkinson's disease</strong></li>
+<li><strong>Depression</strong></li>
+</ol>
+<p>Its deferred future-work scope is:</p>
+<ol>
+<li><strong>Mild cognitive impairment (MCI)</strong> / cognitive decline</li>
+</ol>
+<p>The project combines:</p>
+<ul>
+<li><strong>audio</strong></li>
+<li><strong>vision</strong></li>
+<li><strong>behavioral / clinical digital biomarkers</strong></li>
+<li><strong>multimodal fusion</strong></li>
+</ul>
+<p>The goal is not just to build a model, but to build a full system that can support:</p>
+<ul>
+<li>research experiments</li>
+<li>benchmark reporting</li>
+<li>an MLOps story</li>
+<li>a review-ready demo</li>
+<li>eventual deployment</li>
+<li>future publication</li>
+</ul>
+<hr>
+<h2 id="2-project-vision">2. Project Vision</h2>
+<p>NeuroAid is intended to become:</p>
+<blockquote>
+<p>An open-data multimodal AI screening platform that estimates condition-specific risk from accessible real-world signals and presents uncertainty-aware results in a safe, interpretable, demoable workflow.</p>
+</blockquote>
+<p>This means the project sits at the intersection of:</p>
+<ul>
+<li><strong>multimodal machine learning</strong></li>
+<li><strong>clinical AI / screening</strong></li>
+<li><strong>open-data benchmarking</strong></li>
+<li><strong>MLOps and reproducibility</strong></li>
+<li><strong>product prototyping</strong></li>
+</ul>
+<p>Important positioning:</p>
+<ul>
+<li>NeuroAid is <strong>not</strong> a diagnosis tool.</li>
+<li>NeuroAid is a <strong>screening / risk estimation system</strong>.</li>
+<li>NeuroAid is a <strong>research prototype with deployment scaffolding</strong>, not a hospital-ready system.</li>
+</ul>
+<hr>
+<h2 id="3-original-scope-vs-current-scope">3. Original Scope vs Current Scope</h2>
+<h3 id="original-ambition">Original ambition</h3>
+<p>The broader ambition included:</p>
+<ul>
+<li>Parkinson's disease</li>
+<li>Depression</li>
+<li>MCI / cognitive impairment</li>
+</ul>
+<p>This was scientifically exciting, but too broad for the current data quality, compute budget, and review timeline.</p>
+<h3 id="current-v1-scope-decision">Current v1 scope decision</h3>
+<p>The project was intentionally narrowed to:</p>
+<ul>
+<li><strong>Parkinson's</strong></li>
+<li><strong>Depression</strong></li>
+</ul>
+<h3 id="why-this-scope-was-chosen">Why this scope was chosen</h3>
+<ul>
+<li>Parkinson's has the strongest currently usable open-data path through <strong>audio</strong> and <strong>behavioral</strong> signals.</li>
+<li>Depression provides the strongest <strong>multimodal demo/product story</strong> through <strong>vision</strong> and potentially audio.</li>
+<li>MCI remains valuable but is currently weaker in terms of open, aligned, reliable data and product readiness.</li>
+</ul>
+<h3 id="current-scope-policy">Current scope policy</h3>
+<ul>
+<li>Parkinson's and Depression are <strong>active v1 tracks</strong></li>
+<li>MCI is <strong>future work</strong></li>
+<li>Some code, UI labels, and architecture references may still mention MCI because it remains part of the long-term research direction</li>
+</ul>
+<hr>
+<h2 id="4-core-architecture">4. Core Architecture</h2>
+<p>NeuroAid is organized as a modular multimodal system:</p>
+<pre><code class="language-text">Raw data
+  -&gt; dataset loaders
+  -&gt; participant-safe splitting
+  -&gt; modality-specific training
+  -&gt; checkpoint saving
+  -&gt; modality inference pipelines
+  -&gt; multimodal fusion
+  -&gt; app / reporting / deployment layer
+</code></pre>
+<h3 id="main-modality-branches">Main modality branches</h3>
+<h4 id="audio-branch">Audio branch</h4>
+<p>Used primarily for Parkinson's, and potentially later for depression speech.</p>
+<p>Current important components:</p>
+<ul>
+<li>foundation speech model path</li>
+<li>spectral / CNN path</li>
+<li>tabular acoustic path</li>
+<li>small-data classifier path for Figshare PD</li>
+</ul>
+<h4 id="vision-branch">Vision branch</h4>
+<p>Used primarily for depression-related facial or video signals.</p>
+<p>Current important components:</p>
+<ul>
+<li>frame-level vision encoder</li>
+<li>vision transfer from FER-2013</li>
+<li>DepVidMood training path</li>
+</ul>
+<h4 id="behavioral-branch">Behavioral branch</h4>
+<p>Used mainly for Parkinson's-supporting digital biomarkers and clinical/tabular signals.</p>
+<p>Current important components:</p>
+<ul>
+<li>MLP behavioral encoder</li>
+<li>Tappy / neuroQWERTY-style signals</li>
+<li>PPMI clinical branch</li>
+</ul>
+<h4 id="fusion-branch">Fusion branch</h4>
+<p>Consumes modality embeddings and produces combined risk estimates.</p>
+<p>Current important note:</p>
+<ul>
+<li><strong>frozen fusion</strong> is the implemented working phase</li>
+<li><strong>end-to-end fusion</strong> and <strong>calibration</strong> remain scaffolded, not completed</li>
+</ul>
+<hr>
+<h2 id="5-data-philosophy">5. Data Philosophy</h2>
+<p>One of the most important design principles in NeuroAid is:</p>
+<h3 id="participant-safe-splitting">Participant-safe splitting</h3>
+<p>The project avoids naive train/test leakage by preferring participant-level splitting where possible.</p>
+<p>This matters because clinical and behavioral ML often looks artificially strong when the same person leaks into both train and test splits.</p>
+<h3 id="current-data-stance">Current data stance</h3>
+<p>The project strongly prefers:</p>
+<ul>
+<li>open datasets</li>
+<li>reproducible splits</li>
+<li>explicit skip/fail behavior instead of silent misuse</li>
+</ul>
+<p>This led to several important fixes, especially around mislabeled or unlabeled datasets.</p>
+<hr>
+<h2 id="6-major-historical-problems-we-identified">6. Major Historical Problems We Identified</h2>
+<p>Over the course of debugging and stabilization, several important problems were discovered.</p>
+<h3 id="61-italian-pd-voice-labeling-was-invalid">6.1 Italian PD Voice labeling was invalid</h3>
+<p>The Hugging Face parquet export for <code>italian_pd_voice</code> only exposed:</p>
+<ul>
+<li>audio bytes</li>
+<li>hashed path-like values</li>
+</ul>
+<p>It did <strong>not</strong> expose recoverable PD/control labels.</p>
+<h4 id="consequence">Consequence</h4>
+<p>The old pipeline could silently treat this as a valid supervised stage and produce misleadingly perfect or meaningless results.</p>
+<h4 id="fix">Fix</h4>
+<ul>
+<li><code>ItalianPDVoiceDataset</code> now explicitly raises an unlabeled-dataset error</li>
+<li>the orchestrator now <strong>skips</strong> this stage intentionally</li>
+</ul>
+<p>This was a major scientific correctness fix.</p>
+<hr>
+<h3 id="62-figshare-parkinson-audio-was-stuck-at-chance">6.2 Figshare Parkinson audio was stuck at chance</h3>
+<p>The original end-to-end approach on the small Figshare PD dataset repeatedly hovered around:</p>
+<ul>
+<li>~<code>0.50</code> validation/test performance</li>
+</ul>
+<h4 id="root-cause">Root cause</h4>
+<p>The dataset is too small and unstable for naive full end-to-end fine-tuning of a large speech model.</p>
+<h4 id="fix_1">Fix</h4>
+<p>A new <strong>small-data protocol</strong> was implemented:</p>
+<ul>
+<li>frozen speech embeddings</li>
+<li>participant-safe grouped evaluation</li>
+<li>lightweight classifier selection</li>
+</ul>
+<p>Candidate models:</p>
+<ul>
+<li>logistic regression + PCA</li>
+<li>SVM RBF + PCA</li>
+<li>random forest + PCA</li>
+</ul>
+<h4 id="result">Result</h4>
+<p>The best selected model became:</p>
+<ul>
+<li><code>svm_rbf_pca</code></li>
+</ul>
+<p>And performance improved to approximately:</p>
+<ul>
+<li><strong>CV balanced accuracy:</strong> <code>0.7857 +/- 0.0734</code></li>
+<li><strong>test balanced accuracy:</strong> <code>0.75</code></li>
+</ul>
+<p>This is one of the strongest concrete research improvements made so far.</p>
+<hr>
+<h3 id="63-the-old-figshare-gain-initially-did-not-reach-inference">6.3 The old Figshare gain initially did not reach inference</h3>
+<p>Even after training improved, that improvement lived only inside a saved artifact and not in actual demo inference.</p>
+<h4 id="fix_2">Fix</h4>
+<p>The saved classifier artifact was integrated into the audio inference pipeline.</p>
+<p>Now:</p>
+<ul>
+<li>Parkinson audio inference can use the saved classifier artifact</li>
+<li>audio-only inference can produce a real Parkinson risk score</li>
+<li>the trained classifier type and benchmark metadata are exposed in inference output</li>
+</ul>
+<p>This converted a training gain into a real product/demo gain.</p>
+<hr>
+<h3 id="64-audio-inference-initially-failed-because-of-nans">6.4 Audio inference initially failed because of NaNs</h3>
+<p>During inference, some extracted embeddings contained NaNs.</p>
+<p>This broke:</p>
+<ul>
+<li>PCA</li>
+<li>SVM</li>
+<li>classifier prediction</li>
+</ul>
+<h4 id="fix_3">Fix</h4>
+<p>NaN-safe sanitization was added:</p>
+<ul>
+<li>during training embedding extraction</li>
+<li>during inference embedding generation</li>
+</ul>
+<p>Result:</p>
+<ul>
+<li>Parkinson audio inference now runs end-to-end on real WAV files</li>
+</ul>
+<hr>
+<h3 id="65-behavioral-inference-checkpoint-dimensions-were-mismatched">6.5 Behavioral inference checkpoint dimensions were mismatched</h3>
+<p>The behavioral inference path originally assumed old feature dimensions.</p>
+<p>That caused checkpoint-loading failures such as:</p>
+<ul>
+<li>feature dimension mismatch</li>
+<li>incorrect input assumptions</li>
+</ul>
+<h4 id="fix_4">Fix</h4>
+<p>Behavioral inference now:</p>
+<ul>
+<li>infers dimensions from the saved checkpoint</li>
+<li>reconstructs the behavioral model correctly</li>
+<li>handles modern checkpoint shapes safely</li>
+</ul>
+<hr>
+<h3 id="66-fusion-training-had-multiple-structural-failures">6.6 Fusion training had multiple structural failures</h3>
+<p>The fusion branch originally suffered from several issues:</p>
+<ul>
+<li>misleading “completed” statuses during failures</li>
+<li>checkpoint dimension mismatches</li>
+<li>W&amp;B subprocess logging crashes</li>
+<li>scaffold phases looking more complete than they really were</li>
+</ul>
+<h4 id="fixes-made">Fixes made</h4>
+<ul>
+<li>frozen fusion now loads behavioral checkpoint dimensions more safely</li>
+<li>W&amp;B-related subprocess crashes were removed</li>
+<li>failures are now surfaced honestly</li>
+<li><code>fusion_e2e</code> and <code>fusion_calibrate</code> are intentionally skipped as scaffolds</li>
+</ul>
+<p>Current truth:</p>
+<ul>
+<li><strong>frozen fusion works</strong></li>
+<li><strong>e2e/calibration are not yet implemented</strong></li>
+</ul>
+<hr>
+<h3 id="67-depvidmood-initially-looked-stronger-than-it-really-was">6.7 DepVidMood initially looked stronger than it really was</h3>
+<p>The depression vision path initially showed high raw accuracy but poor balanced behavior.</p>
+<p>Later reporting made this visible:</p>
+<ul>
+<li>balanced accuracy around chance</li>
+<li>extremely weak minority-class performance</li>
+<li>F1 near zero</li>
+</ul>
+<h4 id="important-lesson">Important lesson</h4>
+<p>Raw accuracy alone is misleading on imbalanced clinical-style data.</p>
+<h4 id="fixes-made_1">Fixes made</h4>
+<ul>
+<li>richer depression metrics reporting</li>
+<li>artifact saving for depression benchmark results</li>
+<li>dashboard warnings in the app</li>
+<li>confusion matrix surfacing</li>
+<li>class-weighted loss</li>
+<li>balanced-accuracy-aware checkpoint selection</li>
+</ul>
+<h4 id="current-truth">Current truth</h4>
+<p>The depression vision branch is:</p>
+<ul>
+<li>integrated</li>
+<li>benchmarked</li>
+<li>honestly reported</li>
+</ul>
+<p>But it is <strong>not yet scientifically strong enough</strong> to be claimed as a reliable depression model.</p>
+<hr>
+<h2 id="7-what-has-been-built-so-far">7. What Has Been Built So Far</h2>
+<p>This section summarizes the current delivered state of the project.</p>
+<h3 id="71-training-orchestration">7.1 Training orchestration</h3>
+<p>The repository now has a working branch-wise orchestrator for:</p>
+<ul>
+<li>audio</li>
+<li>vision</li>
+<li>behavioral</li>
+<li>fusion</li>
+</ul>
+<p>Capabilities include:</p>
+<ul>
+<li>branch filtering</li>
+<li>progress tracking</li>
+<li>skip/fail handling</li>
+<li>checkpoint chaining</li>
+<li>report writing</li>
+</ul>
+<h3 id="72-reporting-artifacts">7.2 Reporting artifacts</h3>
+<p>The training system now saves machine-readable and human-readable outputs such as:</p>
+<ul>
+<li>latest run JSON</li>
+<li>latest run Markdown</li>
+<li>modality-specific metrics JSON</li>
+</ul>
+<p>This is important for:</p>
+<ul>
+<li>review demos</li>
+<li>research writeups</li>
+<li>future experiment tracking</li>
+<li>MLOps workflows</li>
+</ul>
+<h3 id="73-streamlit-demo-application">7.3 Streamlit demo application</h3>
+<p>The app currently supports:</p>
+<ul>
+<li>risk-style interface</li>
+<li>Parkinson audio inference</li>
+<li>manual acoustic feature input</li>
+<li>clinical/behavioral score-based screening demo</li>
+<li>fusion demo area</li>
+<li>training dashboard</li>
+<li>downloadable latest-run reports</li>
+<li>benchmark visibility</li>
+<li>review snapshot cards</li>
+<li>one-click bundled Parkinson demo sample</li>
+</ul>
+<h3 id="74-deployment-scaffolding">7.4 Deployment scaffolding</h3>
+<p>The repo now includes:</p>
+<ul>
+<li>Dockerfile</li>
+<li>Streamlit config</li>
+<li>review demo deployment guide</li>
+<li>launch scripts</li>
+</ul>
+<h3 id="75-cicd">7.5 CI/CD</h3>
+<p>The repo now includes real GitHub Actions workflows:</p>
+<h4 id="ci">CI</h4>
+<ul>
+<li>dependency install</li>
+<li>compile checks</li>
+<li>smoke imports</li>
+<li>demo container build validation</li>
+</ul>
+<h4 id="cd">CD</h4>
+<ul>
+<li>demo container build and publish flow</li>
+<li>review-demo bundle artifact creation</li>
+</ul>
+<p>This is a strong MLOps milestone for the review.</p>
+<hr>
+<h2 id="8-current-results-snapshot">8. Current Results Snapshot</h2>
+<h3 id="strongest-current-branch">Strongest current branch</h3>
+<h4 id="parkinson-audio">Parkinson audio</h4>
+<p>This is currently the strongest and most demo-ready branch.</p>
+<p>Representative current state:</p>
+<ul>
+<li>Figshare PD benchmark improved to around <code>0.75</code> balanced accuracy on held-out testing</li>
+<li>trained classifier integrated into inference</li>
+<li>real audio-only scoring works</li>
+</ul>
+<h3 id="stable-supporting-branch">Stable supporting branch</h3>
+<h4 id="behavioral-ppmi">Behavioral / PPMI</h4>
+<p>The behavioral/clinical branch is operational and stable, though its scientific interpretation depends on the exact task framing.</p>
+<h3 id="operational-but-scientifically-weak-branch">Operational but scientifically weak branch</h3>
+<h4 id="depression-vision">Depression vision</h4>
+<p>The vision branch for depression is integrated, benchmarked, and visible in the app, but remains weak in terms of class-balanced discrimination.</p>
+<h3 id="working-but-not-fully-mature">Working but not fully mature</h3>
+<h4 id="fusion">Fusion</h4>
+<p>Frozen fusion runs and completes, but:</p>
+<ul>
+<li>the scientific meaning of its current top-line result should be interpreted cautiously</li>
+<li>e2e and calibration are not yet complete</li>
+</ul>
+<hr>
+<h2 id="9-current-strengths">9. Current Strengths</h2>
+<p>NeuroAid is already strong in several ways.</p>
+<h3 id="engineering-strengths">Engineering strengths</h3>
+<ul>
+<li>multimodal modular architecture</li>
+<li>explicit branch separation</li>
+<li>saved artifacts</li>
+<li>inference pipelines</li>
+<li>review-ready app</li>
+<li>CI/CD workflows</li>
+<li>deployment scaffolding</li>
+</ul>
+<h3 id="research-strengths">Research strengths</h3>
+<ul>
+<li>open-data focus</li>
+<li>participant-safe split awareness</li>
+<li>strong Parkinson audio recovery</li>
+<li>honest reporting of weak branches</li>
+<li>plausible paper angle around multimodal screening + open data + missing modalities</li>
+</ul>
+<h3 id="product-strengths">Product strengths</h3>
+<ul>
+<li>live interface exists</li>
+<li>review/demo flow is now cleaner</li>
+<li>bundled sample behavior reduces live-demo friction</li>
+</ul>
+<hr>
+<h2 id="10-current-weaknesses">10. Current Weaknesses</h2>
+<p>This section is critical for honest self-understanding.</p>
+<h3 id="101-depression-model-quality">10.1 Depression model quality</h3>
+<p>The depression vision branch still has a major weakness:</p>
+<ul>
+<li>high nominal accuracy</li>
+<li>weak class-balanced performance</li>
+<li>weak F1</li>
+</ul>
+<p>This is currently the main scientific gap in the depression track.</p>
+<h3 id="102-fusion-scientific-maturity">10.2 Fusion scientific maturity</h3>
+<p>Fusion runs, but:</p>
+<ul>
+<li>frozen fusion is the only real phase</li>
+<li>e2e and calibration are incomplete</li>
+<li>evaluation needs to be made more publication-grade</li>
+</ul>
+<h3 id="103-deployment-maturity">10.3 Deployment maturity</h3>
+<p>The app is good for review/demo, but the final production-ready deployment shape is not complete.</p>
+<h3 id="104-documentation-consistency">10.4 Documentation consistency</h3>
+<p>Some older docs and labels still mention:</p>
+<ul>
+<li>MCI as if it were fully active</li>
+<li>older architecture assumptions</li>
+<li>outdated training statuses</li>
+</ul>
+<p>This is manageable, but should continue to be cleaned over time.</p>
+<hr>
+<h2 id="11-review-ready-state">11. Review-Ready State</h2>
+<p>For the upcoming review, the project should be presented as:</p>
+<blockquote>
+<p>A review-ready multimodal screening research system with a working demo, real artifact reporting, and implemented CI/CD scaffolding.</p>
+</blockquote>
+<h3 id="what-is-good-to-demo">What is good to demo</h3>
+<ol>
+<li>Dashboard tab</li>
+<li>Latest run downloads</li>
+<li>Parkinson audio benchmark</li>
+<li>Depression benchmark with explicit warning</li>
+<li>Parkinson audio inference using bundled sample</li>
+<li>CI/CD workflows in the repo</li>
+</ol>
+<h3 id="what-is-good-to-say">What is good to say</h3>
+<ul>
+<li>“The strongest branch currently is Parkinson's audio.”</li>
+<li>“Depression is integrated and benchmarked, but still scientifically weaker.”</li>
+<li>“We chose honesty over inflated claims.”</li>
+<li>“We implemented the system, reporting, and deployment foundation in parallel with the science.”</li>
+</ul>
+<h3 id="what-not-to-claim">What not to claim</h3>
+<ul>
+<li>clinical diagnosis</li>
+<li>hospital readiness</li>
+<li>final depression performance</li>
+<li>completed end-to-end fusion science</li>
+</ul>
+<hr>
+<h2 id="12-present-execution-mode">12. Present Execution Mode</h2>
+<p>Right now the project has intentionally shifted from:</p>
+<ul>
+<li>endless long training iterations</li>
+</ul>
+<p>toward:</p>
+<ul>
+<li>review readiness</li>
+<li>demo polish</li>
+<li>artifact clarity</li>
+<li>CI/CD</li>
+<li>local usability</li>
+</ul>
+<p>This is the correct choice given the deadline and the current marginal return on additional long training runs.</p>
+<hr>
+<h2 id="13-future-roadmap">13. Future Roadmap</h2>
+<h3 id="near-term-after-review">Near-term after review</h3>
+<ol>
+<li>improve depression class imbalance handling further</li>
+<li>add threshold tuning for depression vision</li>
+<li>add calibration views and threshold selection to the app</li>
+<li>make benchmark tables cleaner for paper drafting</li>
+<li>continue cleaning repository/documentation consistency</li>
+</ol>
+<h3 id="mid-term">Mid-term</h3>
+<ol>
+<li>implement stronger fusion evaluation</li>
+<li>implement true calibration pipeline</li>
+<li>implement end-to-end fusion training</li>
+<li>package the app for hosted demo deployment</li>
+<li>add MLflow / registry improvements</li>
+</ol>
+<h3 id="long-term">Long-term</h3>
+<ol>
+<li>expand paper-grade benchmarking</li>
+<li>add missing-modality ablations</li>
+<li>revisit MCI as future work</li>
+<li>convert the demo into a more production-grade service split if needed</li>
+</ol>
+<hr>
+<h2 id="14-recommended-operating-principles-going-forward">14. Recommended Operating Principles Going Forward</h2>
+<p>To keep the project healthy, the following principles should guide the next work:</p>
+<h3 id="principle-1-honest-metrics-over-pretty-metrics">Principle 1: Honest metrics over pretty metrics</h3>
+<p>Balanced accuracy, calibration, and confusion behavior matter more than headline accuracy on imbalanced data.</p>
+<h3 id="principle-2-product-polish-should-not-outpace-scientific-honesty">Principle 2: Product polish should not outpace scientific honesty</h3>
+<p>The demo should look good, but the app should continue to present limitations clearly.</p>
+<h3 id="principle-3-parkinsons-is-the-anchor-branch">Principle 3: Parkinson's is the anchor branch</h3>
+<p>Parkinson's is currently the best branch for:</p>
+<ul>
+<li>demo stability</li>
+<li>benchmark strength</li>
+<li>research storytelling</li>
+</ul>
+<h3 id="principle-4-depression-remains-active-but-experimental">Principle 4: Depression remains active, but experimental</h3>
+<p>The depression track should remain part of v1, but should be presented as a benchmark-under-improvement rather than a solved branch.</p>
+<h3 id="principle-5-mlops-is-part-of-the-contribution">Principle 5: MLOps is part of the contribution</h3>
+<p>For this project, the system engineering work is not secondary. It is part of the value:</p>
+<ul>
+<li>orchestrated training</li>
+<li>saved artifacts</li>
+<li>report generation</li>
+<li>CI/CD</li>
+<li>deployment scaffold</li>
+</ul>
+<hr>
+<h2 id="15-final-current-assessment">15. Final Current Assessment</h2>
+<p>NeuroAid is now in a significantly better state than it was at the start of this stabilization effort.</p>
+<h3 id="before">Before</h3>
+<ul>
+<li>mislabeled or unlabeled data could silently poison results</li>
+<li>weak branches looked stronger than they were</li>
+<li>fusion had structural failures</li>
+<li>reporting was thin</li>
+<li>inference and training gains were disconnected</li>
+<li>deployment/demo readiness was incomplete</li>
+</ul>
+<h3 id="now">Now</h3>
+<ul>
+<li>structurally stable training pipeline</li>
+<li>honest skip/fail behavior</li>
+<li>stronger Parkinson audio branch</li>
+<li>inference wired to trained artifacts</li>
+<li>depression branch honestly benchmarked</li>
+<li>dashboard and reports improved</li>
+<li>local demo working</li>
+<li>CI/CD added</li>
+<li>deployment scaffold added</li>
+<li>review flow significantly clearer</li>
+</ul>
+<h3 id="final-truth-right-now">Final truth right now</h3>
+<p>NeuroAid is:</p>
+<ul>
+<li><strong>review-ready</strong></li>
+<li><strong>demo-ready</strong></li>
+<li><strong>research-promising</strong></li>
+<li><strong>not yet clinically mature</strong></li>
+<li><strong>not yet fully publication-ready on all branches</strong></li>
+</ul>
+<p>That is a strong and honest place to be.</p>
+<hr>
+<h2 id="16-short-one-line-description">16. Short One-Line Description</h2>
+<p>If a very short description is needed, use:</p>
+<blockquote>
+<p>NeuroAid is a multimodal open-data AI screening platform for Parkinson's and Depression that combines audio, vision, behavioral signals, benchmark reporting, and MLOps/deployment scaffolding into a review-ready research system.</p>
+</blockquote>
+      <div class="footer-note">
+        Generated from <code>progress/NEUROAID_PAST_PRESENT_FUTURE_MASTER_STATUS.md</code>.
+        Use the button above and choose <strong>Save as PDF</strong> in your browser's print dialog.
+      </div>
+    </article>
+  </div>
+</body>
+</html>

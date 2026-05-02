@@ -1,0 +1,21 @@
+The person requesting access may download and use this database only after signing and returning this agreement form. By signing this document, the user agrees to the following terms.
+
+
+1. Commercial and Academic Use
+The database is made available for non-commercial research purposes only. Any commercial use of this data is forbidden.
+
+2. Redistribution
+The user may not distribute the database or parts of it to any third party.
+
+3. Publications
+The use of data for illustrative purposes in publications is allowed. Publications include both scientific papers and presentations for scientific and/or educational purposes. In these cases, the identity of the subjects should be protected (i.e., no release of identifiable information of subjects).
+
+4. Citation
+All publications reporting research results that have used this database must acknowledge the source of this data with the citation below.
+Jonathan Gratch, Ron Artstein, Gale Lucas, Giota Stratou, Stefan Scherer, Angela Nazarian, Rachel Wood, Jill Boberg, David DeVault, Stacy Marsella, David Traum, Skip Rizzo, Louis-Philippe Morency, “The Distress Analysis Interview Corpus of Human and Computer Interviews,” in Proceedings of Language Resources and Evaluation Conference (LREC), 2014.
+5. EULA Changes
+
+The University of Southern California Institute for Creative Technologies is allowed to change these terms of use at any time. In such case, users will be informed of the changes and will need to sign a new End-User License Agreement in order to maintain access to the database.
+
+6. Warranty
+The database comes without any warranty. In no event shall the provider be held responsible for any loss or damage caused by the use of this data.

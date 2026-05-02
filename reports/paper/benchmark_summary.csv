@@ -1,0 +1,7 @@
+stage,disease,modality,dataset,headline_metric,headline_value,accuracy,balanced_accuracy,f1,auc_roc,ece,threshold,runtime_seconds,evidence_level,note
+audio_uci,Parkinson's,Audio (tabular),UCI Parkinson's,Best validation accuracy,,,,,,,,,validation_metric,Warmup baseline over MDVP features.
+audio_figshare_pd,Parkinson's,Audio,Figshare PD Voice,Test balanced accuracy,0.75,0.75,0.75,0.8,0.828125,0.19614270993727462,0.5,,test_metric,Selected model: svm_rbf_pca.
+behavioral_ppmi,Parkinson's,Behavioral / clinical,PPMI,Best validation accuracy,,,,,,,,,validation_metric,Strong clinical support branch.
+vision_depvidmood,Depression,Vision,DepVidMood,Test balanced accuracy,0.5967708705326484,0.6394557823129252,0.5967708705326484,0.32225063938618925,0.6233689531082603,0.2795873773535593,0.49999999999999994,238.20201563835144,test_metric,Threshold-tuned depression branch; still a hard-case result.
+vision_fer2013,Depression support,Vision pretraining,FER-2013,Best validation accuracy,0.6454444134856506,,,,,,,15308.293533802032,validation_metric,Emotion-recognition support branch.
+fusion_frozen,Multimodal feasibility,Fusion,Frozen multimodal checkpoint,Pipeline completion score,,,,,,,,,feasibility_only,"Engineering result only, not final efficacy claim."

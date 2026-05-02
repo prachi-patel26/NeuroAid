@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-04-05 11:40:32",
+  "figures": [
+    {
+      "file": "figure_system_overview.svg",
+      "caption": "End-to-end NeuroAid system overview."
+    },
+    {
+      "file": "figure_data_flow.svg",
+      "caption": "Data flow from raw datasets to checkpoints and paper assets."
+    },
+    {
+      "file": "figure_branch_scorecard.svg",
+      "caption": "Current branch-by-branch scorecard."
+    },
+    {
+      "file": "figure_runtime_profile.svg",
+      "caption": "Runtime profile of the slowest current stages."
+    },
+    {
+      "file": "figure_readiness_matrix.svg",
+      "caption": "Research readiness matrix across disease tracks."
+    },
+    {
+      "file": "figure_parkinsons_audio_confusion.svg",
+      "caption": "Parkinson audio confusion matrix."
+    },
+    {
+      "file": "figure_parkinsons_audio_candidates.svg",
+      "caption": "Candidate comparison for Parkinson audio."
+    },
+    {
+      "file": "figure_depression_vision_confusion.svg",
+      "caption": "Depression vision confusion matrix."
+    }
+  ]
+}
